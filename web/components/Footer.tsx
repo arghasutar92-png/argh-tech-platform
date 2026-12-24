@@ -45,7 +45,10 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Social links" className="flex items-center gap-3">
+        <nav
+          aria-label="Social links"
+          className="flex flex-wrap items-center gap-2 sm:gap-3"
+        >
           {socialLinks.map(({ label, href, icon: Icon }) => (
             <a
               key={label}

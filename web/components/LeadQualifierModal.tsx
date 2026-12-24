@@ -8,7 +8,8 @@ import {
   MessageCircle,
   X,
 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { OPEN_LEAD_QUALIFIER_EVENT } from "@/lib/interaction-events";
 
 const budgetOptions = [
   "Below ₹3,000",
@@ -130,6 +131,13 @@ export default function LeadQualifierModal() {
     service: "Smart Lead-Qualifier",
   });
   const tier = getLeadTier(lead.budget, lead.timeline);
+
+  useEffect(() => {
+    const openModal = () => setIsOpen(true);
+    window.addEventListener(OPEN_LEAD_QUALIFIER_EVENT, openModal);
+    return () =>
+      window.removeEventListener(OPEN_LEAD_QUALIFIER_EVENT, openModal);
+  }, []);
 
   function updateLead<Field extends keyof LeadForm>(
     field: Field,

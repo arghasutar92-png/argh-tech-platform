@@ -1,5 +1,7 @@
+"use client";
+
 import {
-  ArrowDownRight,
+  ArrowRight,
   ArrowUpRight,
   BellRing,
   Check,
@@ -8,8 +10,20 @@ import {
   Sparkles,
   UsersRound,
 } from "lucide-react";
+import {
+  OPEN_FAQ_ASSISTANT_EVENT,
+  OPEN_LEAD_QUALIFIER_EVENT,
+} from "@/lib/interaction-events";
 
 export default function Hero() {
+  function openLeadQualifier() {
+    window.dispatchEvent(new Event(OPEN_LEAD_QUALIFIER_EVENT));
+  }
+
+  function openFaqAssistant() {
+    window.dispatchEvent(new Event(OPEN_FAQ_ASSISTANT_EVENT));
+  }
+
   return (
     <main
       id="top"
@@ -79,25 +93,10 @@ export default function Hero() {
             aria-hidden="true"
             className="absolute -inset-8 -z-10 rounded-[2rem] bg-blue-500/10 blur-3xl"
           />
-          <div className="absolute -right-3 -top-5 z-10 hidden items-center gap-2 rounded-xl border border-emerald-300/15 bg-[#111c2c]/95 px-4 py-3 shadow-2xl shadow-black/30 sm:flex">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-400/10 text-emerald-300">
-              <BellRing size={16} />
-            </span>
-            <span>
-              <span className="block text-[11px] text-slate-400">
-                Notification
-              </span>
-              <span className="block text-xs font-semibold text-white">
-                Instant Alert Sent
-              </span>
-            </span>
-            <Check size={14} className="ml-1 text-emerald-300" />
-          </div>
-
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#101a2b]/90 shadow-2xl shadow-blue-950/40 backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4 sm:px-6">
+            <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-4 sm:px-6">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
                   <UsersRound size={18} />
                 </span>
                 <div>
@@ -109,82 +108,106 @@ export default function Hero() {
                   </p>
                 </div>
               </div>
-              <span className="flex items-center gap-1.5 rounded-full border border-emerald-400/15 bg-emerald-400/[0.08] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-emerald-300">
+              <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-300/[0.12] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-emerald-200">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
                 LIVE
               </span>
             </div>
 
-            <div className="space-y-4 p-5 sm:p-6">
-              <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-400/10 text-sky-300">
-                      <UsersRound size={18} />
+            <div className="space-y-3 p-4 sm:space-y-4 sm:p-6">
+              <button
+                type="button"
+                aria-label="Open Smart Lead-Qualifier form"
+                onClick={openLeadQualifier}
+                className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/[0.12] bg-white/[0.035] p-3.5 text-left transition-colors hover:border-blue-400/50 hover:bg-blue-400/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:p-4"
+              >
+                <span className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-400/10 text-sky-300">
+                    <UsersRound size={18} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-white">
+                      Incoming visitor
                     </span>
-                    <div>
-                      <p className="text-sm font-semibold text-white">
-                        Incoming visitor
-                      </p>
-                      <p className="mt-1 text-xs text-slate-400">
-                        Pricing page · just now
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowDownRight size={17} className="text-slate-500" />
-                </div>
-              </div>
+                    <span className="mt-1 block text-xs text-slate-300">
+                      Landing page inquiry · 2m ago
+                    </span>
+                  </span>
+                </span>
+                <ArrowRight
+                  size={17}
+                  aria-hidden="true"
+                  className="shrink-0 text-slate-400 transition-colors group-hover:text-sky-300"
+                />
+              </button>
 
-              <div className="rounded-xl border border-blue-300/15 bg-gradient-to-br from-blue-500/[0.12] to-sky-400/[0.04] p-4">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-medium text-slate-300">
+              <button
+                type="button"
+                aria-label="Open Smart Lead-Qualifier form with the lead preview"
+                onClick={openLeadQualifier}
+                className="group block w-full cursor-pointer rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-500/[0.12] to-sky-400/[0.04] p-3.5 text-left transition-colors hover:border-blue-300/60 hover:from-blue-500/[0.18] hover:to-sky-400/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:p-4"
+              >
+                <span className="flex flex-wrap items-start justify-between gap-3">
+                  <span>
+                    <span className="block text-xs font-medium text-slate-200">
                       Smart Lead-Qualifier
-                    </p>
-                    <p className="mt-2 text-2xl font-bold tracking-tight text-white">
+                    </span>
+                    <span className="mt-2 block text-2xl font-bold tracking-tight text-white">
                       94%
-                      <span className="ml-2 text-sm font-semibold text-emerald-300">
+                      <span className="ml-2 text-sm font-semibold text-emerald-200">
                         Hot Lead
                       </span>
-                    </p>
-                  </div>
-                  <span className="rounded-lg bg-emerald-400/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                    </span>
+                  </span>
+                  <span className="rounded-lg border border-emerald-300/35 bg-emerald-300/[0.12] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-100">
                     High intent
                   </span>
-                </div>
-                <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full w-[94%] rounded-full bg-gradient-to-r from-blue-500 to-sky-300" />
-                </div>
-              </div>
+                </span>
+                <span className="mt-4 block h-1.5 overflow-hidden rounded-full bg-white/10">
+                  <span className="block h-full w-[94%] rounded-full bg-gradient-to-r from-blue-500 to-sky-300" />
+                </span>
+              </button>
 
-              <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.025] p-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-400/10 text-violet-300">
-                    <Sparkles size={17} />
+              <button
+                type="button"
+                aria-label="Open Ask Argh Tech FAQ assistant"
+                onClick={openFaqAssistant}
+                className="group flex w-full cursor-pointer flex-col items-start gap-3 rounded-xl border border-white/[0.12] bg-white/[0.035] p-3.5 text-left transition-colors hover:border-blue-400/50 hover:bg-blue-400/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:flex-row sm:items-center sm:justify-between sm:p-4"
+              >
+                <span className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-400/10 text-violet-300">
+                    <Sparkles size={17} aria-hidden="true" />
                   </span>
-                  <div>
-                    <p className="text-sm font-semibold text-white">
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-white">
                       AI FAQ assistant
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
+                    </span>
+                    <span className="mt-1 block text-xs text-slate-300">
                       Helpful answers, human handoff
-                    </p>
-                  </div>
-                </div>
-                <span className="whitespace-nowrap rounded-full border border-emerald-300/15 bg-emerald-300/[0.07] px-2.5 py-1 text-[10px] font-medium text-emerald-200">
+                    </span>
+                  </span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/35 bg-emerald-300/[0.12] px-2.5 py-1 text-[10px] font-semibold text-emerald-100">
+                  <ShieldCheck size={12} aria-hidden="true" />
                   24/7 Safe Mode Active
                 </span>
-              </div>
+              </button>
             </div>
-          </div>
 
-          <div className="absolute -bottom-5 -left-3 hidden items-center gap-2.5 rounded-xl border border-white/10 bg-[#111c2c]/95 px-4 py-3 shadow-2xl shadow-black/30 sm:flex">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-400/10 text-blue-300">
-              <BellRing size={15} />
-            </span>
-            <span className="text-xs font-semibold text-white">
-              Lead logged automatically
-            </span>
+            <div className="flex flex-col items-start gap-3 border-t border-white/[0.08] bg-white/[0.025] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <span className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+                <Check
+                  size={15}
+                  aria-hidden="true"
+                  className="shrink-0 text-sky-300"
+                />
+                Lead logged automatically
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/35 bg-emerald-300/[0.12] px-3 py-1.5 text-[11px] font-semibold text-emerald-100">
+                <BellRing size={14} aria-hidden="true" />
+                Instant Alert Sent
+              </span>
+            </div>
           </div>
         </section>
       </div>

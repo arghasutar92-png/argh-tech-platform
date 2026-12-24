@@ -8,7 +8,8 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { OPEN_FAQ_ASSISTANT_EVENT } from "@/lib/interaction-events";
 
 type Topic = {
   id: string;
@@ -224,6 +225,13 @@ export default function FaqAssistantWidget() {
       text: "Hi! I can answer approved questions about Argh Tech services, budget tiers, turnaround, location, WhatsApp, and lead qualification.",
     },
   ]);
+
+  useEffect(() => {
+    const openAssistant = () => setIsOpen(true);
+    window.addEventListener(OPEN_FAQ_ASSISTANT_EVENT, openAssistant);
+    return () =>
+      window.removeEventListener(OPEN_FAQ_ASSISTANT_EVENT, openAssistant);
+  }, []);
 
   function sendQuestion(question: string) {
     const trimmedQuestion = question.trim();
