@@ -261,7 +261,7 @@ export default function FaqAssistantWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-7 right-7 z-50 sm:bottom-6 sm:right-6">
       {isOpen && (
         <section
           role="dialog"

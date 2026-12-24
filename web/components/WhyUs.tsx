@@ -7,33 +7,33 @@ import {
 
 const metrics = [
   { value: "24/7", label: "Automated FAQ Coverage" },
-  { value: "< 1s", label: "Fast Next.js Load Mindset" },
-  { value: "0%", label: "Hallucination Policy (Locked Knowledge)" },
+  { value: "< 1s", label: "Fast Page Load" },
+  { value: "0%", label: "Wrong-Guess Policy (Approved Info)" },
 ];
 
 const benefits = [
   {
-    title: "Zero Hallucinations (Safe AI)",
+    title: "Verified Business Answers",
     description:
-      "Strict rule-based boundaries ensure your AI assistant only replies using approved business facts.",
+      "Replies strictly use your approved pricing, policies, and business facts.",
     icon: ShieldCheck,
   },
   {
-    title: "Deterministic Backend Reliability",
+    title: "Reliable Lead Rules",
     description:
-      "Critical checks like lead scoring, validation, and data logging run on exact code rules—never guesswork.",
+      "Lead scoring, validation, and inquiry logs follow exact rules—never guesswork.",
     icon: SlidersHorizontal,
   },
   {
     title: "Save Hours Every Week",
     description:
-      "Pre-qualification filters out low-intent inquiries so you spend time only on serious buyers.",
+      "Filters out low-intent inquiries so you can focus on serious buyers.",
     icon: Clock3,
   },
   {
     title: "Clean, Scalable Architecture",
     description:
-      "Modular Next.js frontend ready to connect smoothly with AI agents and Python automation backends.",
+      "Ready to connect with WhatsApp handoff, CRM sheets, and future automations.",
     icon: Blocks,
   },
 ];
