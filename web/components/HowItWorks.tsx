@@ -5,7 +5,7 @@ const steps = [
     number: "01",
     title: "Capture & Qualify",
     description:
-      "Visitors land on your fast Next.js page and answer a few smart pre-qualification questions that score intent automatically.",
+      "Visitors land on your fast landing page and answer a few smart pre-qualification questions that score intent automatically.",
     tag: "Smart Filtering",
     icon: Filter,
   },
@@ -13,15 +13,15 @@ const steps = [
     number: "02",
     title: "Instant AI Answers",
     description:
-      "Questions are answered 24/7 by a restricted AI FAQ assistant locked strictly to your approved business information—zero guesswork.",
-    tag: "Hallucination-Free",
+      "Answers are given 24/7 from your approved business info—no wrong guesses.",
+    tag: "Verified Replies",
     icon: Bot,
   },
   {
     number: "03",
     title: "Auto Log & Alert",
     description:
-      "Every qualified lead is logged cleanly to your system and triggers an instant notification so you can follow up fast.",
+      "Every qualified lead is logged cleanly and sent as an instant alert with WhatsApp handoff so you can follow up fast.",
     tag: "Instant Notification",
     icon: BellRing,
   },
