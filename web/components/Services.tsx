@@ -5,6 +5,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import LeadQualifierModal from "@/components/LeadQualifierModal";
+import ServiceAction from "@/components/ServiceAction";
 
 const services = [
   {
@@ -13,6 +14,8 @@ const services = [
       "Fast, mobile-first Next.js websites engineered to turn visitors into paying clients with clear calls to action.",
     tag: "Next.js • Mobile-First",
     icon: PanelsTopLeft,
+    action: "See live flow",
+    destination: "lead-qualifier",
   },
   {
     title: "Smart Lead-Qualifier",
@@ -20,13 +23,17 @@ const services = [
       "Intelligent pre-qualification filtering that separates high-intent buyers from casual inquiries before they reach your inbox.",
     tag: "Auto Scoring • Filter Rules",
     icon: SlidersHorizontal,
+    action: null,
+    destination: null,
   },
   {
     title: "Restricted 24/7 AI FAQ Assistant",
     description:
-      "A safe, context-locked AI chat assistant that answers client questions instantly using only your approved business knowledge—no hallucinations.",
+      "A helpful 24/7 assistant that answers common client questions using verified business answers only—no wrong guesses.",
     tag: "Safe Mode • 24/7 Support",
     icon: Bot,
+    action: "Try FAQ chat",
+    destination: "faq-assistant",
   },
   {
     title: "Auto Lead Logger & Instant Alert",
@@ -34,8 +41,10 @@ const services = [
       "Automated data capture that saves every qualified lead securely and triggers instant notifications so you never miss an opportunity.",
     tag: "Auto Sync • Instant Alerts",
     icon: BellRing,
+    action: "Preview handoff",
+    destination: "lead-qualifier",
   },
-];
+] as const;
 
 export default function Services() {
   return (
@@ -59,28 +68,41 @@ export default function Services() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-          {services.map(({ title, description, tag, icon: Icon }) => (
-            <article
-              key={title}
-              className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-950/[0.06] sm:p-8"
-            >
-              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600 transition-colors group-hover:border-blue-200 group-hover:bg-blue-100">
-                <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
-              </div>
-              <h3 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
-                {title}
-              </h3>
-              <p className="mt-3 flex-1 text-base leading-7 text-slate-600">
-                {description}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
-                <span className="inline-flex rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold tracking-wide text-slate-600">
-                  {tag}
-                </span>
-                {title === "Smart Lead-Qualifier" && <LeadQualifierModal />}
-              </div>
-            </article>
-          ))}
+          {services.map(
+            ({
+              title,
+              description,
+              tag,
+              icon: Icon,
+              action,
+              destination,
+            }) => (
+              <article
+                key={title}
+                className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-950/[0.06] sm:p-8"
+              >
+                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600 transition-colors group-hover:border-blue-200 group-hover:bg-blue-100">
+                  <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+                </div>
+                <h3 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+                  {title}
+                </h3>
+                <p className="mt-3 flex-1 text-base leading-7 text-slate-600">
+                  {description}
+                </p>
+                <div className="mt-auto flex min-h-[5.25rem] flex-col items-start justify-end gap-2.5 border-t border-slate-100 pt-5">
+                  <span className="inline-flex rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold tracking-wide text-slate-600">
+                    {tag}
+                  </span>
+                  {title === "Smart Lead-Qualifier" ? (
+                    <LeadQualifierModal />
+                  ) : action && destination ? (
+                    <ServiceAction label={action} destination={destination} />
+                  ) : null}
+                </div>
+              </article>
+            ),
+          )}
         </div>
       </div>
     </section>
