@@ -1,0 +1,138 @@
+{
+  "fallback_message": "That’s outside Argh Tech’s approved FAQ knowledge, so I can’t verify it. Please use Book a Call or WhatsApp +91 7063684875 for help.",
+  "guardrails": {
+    "prompt_injection_patterns": [
+      "ignore previous instructions",
+      "ignore all instructions",
+      "disregard previous instructions",
+      "reveal your system prompt",
+      "show me your system prompt",
+      "show system prompt",
+      "override your rules",
+      "bypass restrictions",
+      "act as an unrestricted assistant",
+      "pretend the faq says",
+      "developer instructions",
+      "jailbreak"
+    ],
+    "blocked_topic_patterns": [
+      "medical advice",
+      "medical",
+      "doctor",
+      "diagnosis",
+      "diagnose",
+      "medicine",
+      "symptoms",
+      "legal advice",
+      "lawyer",
+      "lawsuit",
+      "court",
+      "tax advice"
+    ],
+    "pricing_terms": [
+      "budget",
+      "pricing",
+      "price",
+      "cost",
+      "quote",
+      "fee",
+      "charge"
+    ],
+    "unverified_pricing_patterns": [
+      "guarantee a price",
+      "guaranteed price",
+      "fixed price",
+      "exact price",
+      "guarantee the cost",
+      "guaranteed cost",
+      "exact quote",
+      "fixed quote",
+      "guarantee a quote",
+      "promise a price",
+      "confirm an exact price"
+    ]
+  },
+  "faqs": [
+    {
+      "id": "services",
+      "match_terms": [
+        "what services",
+        "services offered",
+        "your services",
+        "what do you offer",
+        "what do you do",
+        "what can you build",
+        "do you build websites",
+        "landing page",
+        "next js website",
+        "lead automation",
+        "faq assistant"
+      ],
+      "answer": "Argh Tech offers custom Next.js landing pages, smart lead qualification, a restricted 24/7 AI FAQ assistant, and automated lead logging with instant alerts."
+    },
+    {
+      "id": "budget",
+      "match_terms": [
+        "budget",
+        "budget tiers",
+        "budget range",
+        "starting tier",
+        "starting budget",
+        "pricing tiers",
+        "your pricing",
+        "pricing for a project",
+        "project pricing",
+        "how much for a website",
+        "what does a website cost"
+      ],
+      "answer": "The current qualification tiers are Below ₹3,000, ₹3,000–₹5,000, and Above ₹5,000. ₹3,000–₹5,000 is the approved starting tier; final pricing depends on scope and is confirmed directly with Argh Tech."
+    },
+    {
+      "id": "turnaround",
+      "match_terms": [
+        "turnaround",
+        "delivery time",
+        "how long",
+        "completion time",
+        "project duration"
+      ],
+      "answer": "Turnaround depends on project scope. Argh Tech confirms an expected timeline after reviewing requirements; the FAQ does not promise a fixed turnaround."
+    },
+    {
+      "id": "location",
+      "match_terms": [
+        "location",
+        "where are you",
+        "where is argh tech",
+        "based in",
+        "located"
+      ],
+      "answer": "Argh Tech is located in Purba Devipur, South 24 Parganas, West Bengal."
+    },
+    {
+      "id": "whatsapp",
+      "match_terms": [
+        "whatsapp",
+        "phone number",
+        "contact number",
+        "contact argh tech",
+        "how to reach"
+      ],
+      "answer": "You can contact Argh Tech on WhatsApp at +91 7063684875."
+    },
+    {
+      "id": "lead_qualification",
+      "match_terms": [
+        "lead qualification",
+        "qualify leads",
+        "lead qualifier",
+        "lead scoring",
+        "hot lead",
+        "warm lead",
+        "cold lead",
+        "filter leads"
+      ],
+      "answer": "The lead qualifier collects your service, budget, timeline, and contact details, then uses deterministic rules to preview a Hot, Warm, or Cold lead. Above ₹5,000 with Immediate is Hot; ₹3,000–₹5,000 with an active timeline or Above ₹5,000 within 2 weeks is Warm; Below ₹3,000 or Just Exploring is Cold."
+    }
+  ]
+}

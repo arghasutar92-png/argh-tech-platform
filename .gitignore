@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.venv/
+backend/.venv/
+__pycache__/
+*.pyc
+backend/leads_log.jsonl
+.env
+.env.local
