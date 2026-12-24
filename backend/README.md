@@ -7,10 +7,12 @@ python -m pip install -r backend/requirements.txt
 python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 ```
 
-The Next.js server uses `LEAD_BACKEND_URL` as the FastAPI base URL. It defaults
-to `http://127.0.0.1:8000`. Set `LEAD_WEBHOOK_URL` in the server environment to
-forward hot/warm alert payloads; forwarding is not attempted when unset.
-`LEAD_ALERT_EMAIL` is currently a notification stub only.
+This FastAPI service is a standalone backend option and is not required by the
+Vercel deployment. The Next.js `/api/leads` route validates, scores, and logs
+submissions directly to Vercel server logs; it does not call this API or write
+to the local JSONL log. Configure `LEAD_WEBHOOK_URL` in the Vercel server
+environment to forward hot/warm alerts. Do not expose this variable with a
+`NEXT_PUBLIC_` prefix.
 
 Each accepted lead is appended to the ignored runtime file
 `backend/leads_log.jsonl`, created with owner-only permissions. A record has

@@ -1,20 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { randomUUID } from "node:crypto";
+
+type Budget = "Below ₹3,000" | "₹3,000 – ₹5,000" | "Above ₹5,000";
+type Timeline = "Immediate" | "Within 2 Weeks" | "Just Exploring";
+type Service =
+  | "Landing Page"
+  | "Smart Lead-Qualifier"
+  | "Restricted 24/7 AI FAQ Assistant"
+  | "Auto Lead Logger"
+  | "Full Package";
+type LeadTier = "hot" | "warm" | "cold";
 
 type LeadPayload = {
   name: string;
   email: string;
   phone: string;
-  budget: "Below ₹3,000" | "₹3,000 – ₹5,000" | "Above ₹5,000";
-  timeline: "Immediate" | "Within 2 Weeks" | "Just Exploring";
-  service:
-    | "Landing Page"
-    | "Smart Lead-Qualifier"
-    | "Restricted 24/7 AI FAQ Assistant"
-    | "Auto Lead Logger"
-    | "Full Package";
+  budget: Budget;
+  timeline: Timeline;
+  service: Service;
 };
-
-type LeadTier = "hot" | "warm" | "cold";
 
 const allowedFields = new Set([
   "name",
@@ -28,21 +32,22 @@ const budgets = [
   "Below ₹3,000",
   "₹3,000 – ₹5,000",
   "Above ₹5,000",
-] as const satisfies readonly LeadPayload["budget"][];
+] as const satisfies readonly Budget[];
 const timelines = [
   "Immediate",
   "Within 2 Weeks",
   "Just Exploring",
-] as const satisfies readonly LeadPayload["timeline"][];
+] as const satisfies readonly Timeline[];
 const services = [
   "Landing Page",
   "Smart Lead-Qualifier",
   "Restricted 24/7 AI FAQ Assistant",
   "Auto Lead Logger",
   "Full Package",
-] as const satisfies readonly LeadPayload["service"][];
+] as const satisfies readonly Service[];
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phonePattern = /^\+?[\d\s().-]+$/;
+const scores: Record<LeadTier, number> = { hot: 90, warm: 60, cold: 20 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -53,10 +58,6 @@ function isOneOf<T extends string>(
   value: unknown,
 ): value is T {
   return typeof value === "string" && options.some((option) => option === value);
-}
-
-function isLeadTier(value: unknown): value is LeadTier {
-  return value === "hot" || value === "warm" || value === "cold";
 }
 
 function validateLead(value: unknown): LeadPayload | null {
@@ -97,11 +98,73 @@ function validateLead(value: unknown): LeadPayload | null {
   };
 }
 
-function getServerEndpoint(
-  configuredUrl: string,
-  path: string | null,
-  allowLocalHttp: boolean,
-): URL | null {
+function scoreLead(lead: LeadPayload): {
+  tier: LeadTier;
+  score: number;
+  reasons: string[];
+} {
+  let tier: LeadTier;
+  const reasons: string[] = [];
+
+  if (lead.budget === "Above ₹5,000" && lead.timeline === "Immediate") {
+    tier = "hot";
+    reasons.push("Above ₹5,000 budget and immediate timeline.");
+  } else if (
+    lead.timeline === "Just Exploring" ||
+    lead.budget === "Below ₹3,000"
+  ) {
+    tier = "cold";
+    if (lead.budget === "Below ₹3,000") {
+      reasons.push("Budget is below ₹3,000.");
+    }
+    if (lead.timeline === "Just Exploring") {
+      reasons.push("Timeline is just exploring.");
+    }
+  } else if (
+    (lead.budget === "₹3,000 – ₹5,000" &&
+      (lead.timeline === "Immediate" ||
+        lead.timeline === "Within 2 Weeks")) ||
+    (lead.budget === "Above ₹5,000" &&
+      lead.timeline === "Within 2 Weeks")
+  ) {
+    tier = "warm";
+    reasons.push("Budget and active timeline indicate a warm lead.");
+  } else {
+    tier = "cold";
+    reasons.push("Budget or timeline does not match an active lead tier.");
+  }
+
+  return { tier, score: scores[tier], reasons };
+}
+
+function buildAlertPayload(
+  lead: LeadPayload,
+  tier: LeadTier,
+  score: number,
+  recordId: string,
+) {
+  const summary = [
+    `New ${tier.toUpperCase()} Argh Tech lead`,
+    `Name: ${lead.name}`,
+    `Service: ${lead.service}`,
+    `Budget: ${lead.budget}`,
+    `Timeline: ${lead.timeline}`,
+    `Score: ${score}`,
+    `Email: ${lead.email}`,
+    `Phone/WhatsApp: ${lead.phone}`,
+  ].join("\n");
+
+  return {
+    event: "lead.qualified",
+    record_id: recordId,
+    tier,
+    score,
+    summary,
+    whatsapp_summary_url: `https://wa.me/917063684875?text=${encodeURIComponent(summary)}`,
+  };
+}
+
+function getWebhookUrl(configuredUrl: string): URL | null {
   try {
     const url = new URL(configuredUrl);
     const isLocalHost = ["127.0.0.1", "localhost", "[::1]"].includes(
@@ -111,12 +174,14 @@ function getServerEndpoint(
       url.username ||
       url.password ||
       (url.protocol !== "https:" &&
-        !(allowLocalHttp && url.protocol === "http:" && isLocalHost))
+        !(process.env.NODE_ENV !== "production" &&
+          url.protocol === "http:" &&
+          isLocalHost))
     ) {
       return null;
     }
 
-    return path === null ? url : new URL(path, url.origin);
+    return url;
   } catch {
     return null;
   }
@@ -144,83 +209,39 @@ export async function POST(request: NextRequest) {
     return validationError(400, "Please provide valid lead details.");
   }
 
-  const backendBaseUrl =
-    process.env.LEAD_BACKEND_URL ?? "http://127.0.0.1:8000";
-  const backendUrl = getServerEndpoint(
-    backendBaseUrl,
-    "/api/leads/qualify-and-log",
-    true,
+  const qualification = scoreLead(lead);
+  const recordId = randomUUID();
+  const createdAt = new Date().toISOString();
+  const alertPayload =
+    qualification.tier === "hot" || qualification.tier === "warm"
+      ? buildAlertPayload(
+          lead,
+          qualification.tier,
+          qualification.score,
+          recordId,
+        )
+      : null;
+
+  console.info(
+    JSON.stringify({
+      event: "lead.qualified",
+      record_id: recordId,
+      created_at: createdAt,
+      lead,
+      qualification,
+    }),
   );
-  if (!backendUrl) {
-    return validationError(500, "Lead backend URL configuration is invalid.");
-  }
 
-  let backendResponse: Response;
-  try {
-    backendResponse = await fetch(backendUrl, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(lead),
-      cache: "no-store",
-      signal: AbortSignal.timeout(8_000),
-    });
-  } catch (error) {
-    console.error(
-      "Lead backend request failed:",
-      error instanceof Error ? error.name : "UnknownError",
-    );
-    return validationError(503, "Lead logging is temporarily unavailable.");
-  }
-
-  let backendResult: unknown;
-  try {
-    backendResult = await backendResponse.json();
-  } catch {
-    return validationError(502, "Lead backend returned an invalid response.");
-  }
-
-  if (!backendResponse.ok) {
-    const detail =
-      isRecord(backendResult) && typeof backendResult.detail === "string"
-        ? backendResult.detail
-        : "Lead backend could not log this submission.";
-    return validationError(
-      backendResponse.status >= 400 && backendResponse.status < 500
-        ? backendResponse.status
-        : 502,
-      detail,
-    );
-  }
-
-  if (
-    !isRecord(backendResult) ||
-    backendResult.ok !== true ||
-    typeof backendResult.logged !== "boolean" ||
-    typeof backendResult.duplicate !== "boolean" ||
-    !isLeadTier(backendResult.tier) ||
-    typeof backendResult.score !== "number"
-  ) {
-    return validationError(502, "Lead backend returned an invalid response.");
-  }
-
-  const tier = backendResult.tier;
-  const alertPayload = isRecord(backendResult.alert_payload)
-    ? backendResult.alert_payload
-    : null;
   let webhookForwarded: boolean | null = null;
   let webhookWarning: string | null = null;
   const configuredWebhookUrl = process.env.LEAD_WEBHOOK_URL;
 
   if (configuredWebhookUrl && alertPayload) {
-    const webhookUrl = getServerEndpoint(
-      configuredWebhookUrl,
-      null,
-      true,
-    );
+    const webhookUrl = getWebhookUrl(configuredWebhookUrl);
     if (!webhookUrl) {
       webhookForwarded = false;
       webhookWarning =
-        "Webhook forwarding skipped because LEAD_WEBHOOK_URL must use HTTPS (HTTP is allowed for localhost).";
+        "Lead logged, but webhook forwarding was skipped because LEAD_WEBHOOK_URL must be a valid HTTPS URL.";
     } else {
       try {
         const webhookResponse = await fetch(webhookUrl, {
@@ -233,14 +254,24 @@ export async function POST(request: NextRequest) {
         webhookForwarded = webhookResponse.ok;
         if (!webhookResponse.ok) {
           webhookWarning = "Lead logged, but webhook forwarding failed.";
+          console.error(
+            JSON.stringify({
+              event: "lead.webhook_failed",
+              record_id: recordId,
+              status: webhookResponse.status,
+            }),
+          );
         }
       } catch (error) {
-        console.error(
-          "Lead webhook request failed:",
-          error instanceof Error ? error.name : "UnknownError",
-        );
         webhookForwarded = false;
         webhookWarning = "Lead logged, but webhook forwarding failed.";
+        console.error(
+          JSON.stringify({
+            event: "lead.webhook_failed",
+            record_id: recordId,
+            error: error instanceof Error ? error.name : "UnknownError",
+          }),
+        );
       }
     }
   }
@@ -248,14 +279,16 @@ export async function POST(request: NextRequest) {
   return NextResponse.json(
     {
       ok: true,
-      logged: backendResult.logged,
-      duplicate: backendResult.duplicate,
-      tier,
-      score: backendResult.score,
+      logged: true,
+      duplicate: false,
+      record_id: recordId,
+      tier: qualification.tier,
+      score: qualification.score,
+      reasons: qualification.reasons,
       alert_payload: alertPayload,
       webhook_forwarded: webhookForwarded,
       webhook_warning: webhookWarning,
     },
-    { status: backendResult.duplicate ? 200 : 201 },
+    { status: 201 },
   );
 }
