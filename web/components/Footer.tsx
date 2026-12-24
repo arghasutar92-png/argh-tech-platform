@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BriefcaseBusiness, CodeXml, Link } from "lucide-react";
 
 const socialLinks = [
@@ -25,13 +26,16 @@ export default function Footer() {
         <div className="max-w-md">
           <a
             href="#top"
-            className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white"
+            className="inline-flex w-fit items-center"
             aria-label="Argh Tech home"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/15">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_14px_#38BDF8]" />
-            </span>
-            Argh Tech
+            <Image
+              src="/images/argh-tech-logo.png"
+              alt="Argh Tech — Innovate & Empower"
+              width={469}
+              height={387}
+              className="h-14 w-auto object-contain brightness-125"
+            />
           </a>
           <p className="mt-3 text-sm text-slate-400">
             Custom Next.js websites &amp; smart lead automation.

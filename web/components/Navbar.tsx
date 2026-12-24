@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
@@ -21,13 +22,17 @@ export default function Navbar() {
       >
         <a
           href="#top"
-          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white"
+          className="flex shrink-0 items-center"
           aria-label="Argh Tech home"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/15">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_14px_#38BDF8]" />
-          </span>
-          Argh Tech
+          <Image
+            src="/images/argh-tech-logo.png"
+            alt="Argh Tech — Innovate & Empower"
+            width={469}
+            height={387}
+            priority
+            className="h-11 w-auto object-contain brightness-125 md:h-12"
+          />
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
