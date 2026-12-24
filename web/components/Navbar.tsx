@@ -18,7 +18,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0B1120]/75 backdrop-blur-md">
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8"
+        className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between px-5 py-4 sm:px-8"
       >
         <a
           href="#top"
@@ -35,12 +35,12 @@ export default function Navbar() {
           />
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden shrink-0 items-center gap-8 md:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
+              className="whitespace-nowrap text-sm font-medium text-slate-300 transition-colors hover:text-white"
             >
               {link.label}
             </a>
@@ -49,7 +49,7 @@ export default function Navbar() {
 
         <a
           href="#contact"
-          className="hidden rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition-colors hover:bg-blue-500 sm:inline-flex"
+          className="hidden shrink-0 whitespace-nowrap rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition-colors hover:bg-blue-500 sm:inline-flex"
         >
           Book a Call
         </a>

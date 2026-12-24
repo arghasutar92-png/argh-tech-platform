@@ -25,7 +25,7 @@ export default function ContactCTA() {
           Ready to Automate Your Lead Generation?
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">
-          Let&apos;s build a fast Next.js landing page backed by smart filtering,
+          Let&apos;s build a fast landing page backed by smart filtering,
           safe AI FAQ answers, and instant lead alerts.
         </p>
 
@@ -34,7 +34,7 @@ export default function ContactCTA() {
             href={bookCallUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-blue-950/40 transition-colors hover:bg-blue-500"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-blue-950/40 transition-colors hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
           >
             <PhoneCall size={17} aria-hidden="true" />
             Book a Call
