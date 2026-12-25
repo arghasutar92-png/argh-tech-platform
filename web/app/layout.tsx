@@ -8,9 +8,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Argh Tech | Custom Next.js Websites & Smart Lead Automation",
+  title: "Argh Tech | Lead Generation",
   description:
-    "Fast, custom Next.js websites powered by smart lead filtering, safe AI FAQ chat, and instant alerts.",
+    "Fast landing pages, smart lead filtering, verified FAQ answers, and instant WhatsApp alerts.",
 };
 
 export default function RootLayout({

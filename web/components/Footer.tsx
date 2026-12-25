@@ -66,7 +66,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-slate-800/70">
-        <div className="mx-auto max-w-7xl px-5 py-5 pb-24 text-center text-xs text-slate-500 sm:px-0 sm:pb-5 sm:text-left">
+        <div className="mx-auto max-w-7xl px-5 py-5 pb-32 text-center text-xs text-slate-500 sm:px-0 sm:pb-12 sm:text-left">
           © 2026 Argh Tech. All rights reserved.
         </div>
       </div>

@@ -37,7 +37,7 @@ export default function Hero() {
         <section className="max-w-2xl">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/[0.08] px-3.5 py-2 text-xs font-semibold tracking-wide text-sky-200 sm:text-sm">
             <Sparkles size={15} className="text-[#38BDF8]" />
-            Next.js Websites &amp; Smart Automation
+            Lead Generation &amp; Smart Automation
           </div>
 
           <h1 className="text-4xl leading-[1.12] font-bold tracking-[-0.04em] text-white sm:text-5xl lg:text-[3.55rem]">
@@ -48,8 +48,8 @@ export default function Hero() {
             Automatically
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-            Launch a fast, custom Next.js website powered by smart lead
-            filtering, safe AI FAQ chat, and instant alerts—so the right
+            Launch a fast custom landing page with smart lead filtering,
+            verified FAQ answers, and instant WhatsApp alerts—so the right
             opportunities never get missed.
           </p>
 
@@ -108,9 +108,8 @@ export default function Hero() {
                   </p>
                 </div>
               </div>
-              <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-300/[0.12] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-emerald-200">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                LIVE
+              <span className="flex shrink-0 items-center rounded-full border border-blue-300/25 bg-blue-300/[0.08] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-sky-200">
+                Sample preview
               </span>
             </div>
 

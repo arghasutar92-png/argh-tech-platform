@@ -11,7 +11,7 @@ const services = [
   {
     title: "High-Converting Custom Landing Page",
     description:
-      "Fast, mobile-first Next.js websites engineered to turn visitors into paying clients with clear calls to action.",
+      "Fast, mobile-first landing pages designed to turn visitors into paying clients with clear calls to action and a smooth WhatsApp handoff.",
     tag: "Next.js • Mobile-First",
     icon: PanelsTopLeft,
     action: "See live flow",
@@ -27,7 +27,7 @@ const services = [
     destination: null,
   },
   {
-    title: "Restricted 24/7 AI FAQ Assistant",
+    title: "24/7 Verified AI FAQ Assistant",
     description:
       "A helpful 24/7 assistant that answers common client questions using verified business answers only—no wrong guesses.",
     tag: "Safe Mode • 24/7 Support",

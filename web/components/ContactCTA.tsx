@@ -34,7 +34,7 @@ export default function ContactCTA() {
             href={bookCallUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-blue-950/40 transition-colors hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-300 px-6 py-3 text-sm font-semibold text-slate-950 shadow-xl shadow-blue-950/40 transition-colors hover:bg-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
           >
             <PhoneCall size={17} aria-hidden="true" />
             Book a Call
